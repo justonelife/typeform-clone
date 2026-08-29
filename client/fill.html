@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1"
+    />
+    <meta name="theme-color" content="#0e1116" />
+    <meta name="robots" content="noindex" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Đang tải form…</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>"
+    />
+  </head>
+  <body class="fill">
+    <div class="fill-root">
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+        <div class="progress__bar" id="progress-bar"></div>
+      </div>
+      <span class="progress__text" id="progress-text" hidden></span>
+
+      <div class="stage" id="stage" aria-live="polite">
+        <section class="step is-active">
+          <div class="step__inner"><p class="muted">Đang tải form…</p></div>
+        </section>
+      </div>
+
+      <nav class="navbar" id="navbar" hidden>
+        <button class="btn btn--ghost btn--sm" id="btn-back" hidden>↑ Trước</button>
+        <span class="navbar__spacer"></span>
+        <span class="navbar__hint" id="nav-hint"></span>
+        <button class="btn btn--fab" id="btn-next" aria-label="Câu tiếp theo">→</button>
+      </nav>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/fill.js"></script>
+  </body>
+</html>

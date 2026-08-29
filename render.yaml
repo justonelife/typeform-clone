@@ -1,0 +1,25 @@
+# Render Blueprint — deploy 1 lan bam cho typeform-clone.
+# Dashboard: New → Blueprint → chon repo nay. Render doc file nay de tao service.
+services:
+  - type: web
+    name: typeform-clone
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      # Ghim Node de ban prebuilt cua better-sqlite3 khong doi ngam giua cac lan build.
+      - key: NODE_VERSION
+        value: 22.14.0
+      # Filesystem cua Render free tier la EPHEMERAL: moi thu ghi ra dia deu mat
+      # sau moi lan deploy / restart / thuc day tu sleep. Ghi vao /tmp cho dung
+      # ban chat thay vi gia vo la du lieu ben.
+      # Muon giu form va cau tra loi lau dai: can persistent disk (ban tra phi)
+      # hoac chuyen sang Postgres.
+      - key: FORM_DATA_DIR
+        value: /tmp/form-data
+      # Render expose cong 10000 cho web service va tu set bien PORT.
+      # Khai bao tuong minh de chay local giong het production.
+      - key: PORT
+        value: 10000

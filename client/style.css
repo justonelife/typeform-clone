@@ -1,0 +1,1151 @@
+/* =========================================================================
+   Formly — he thong giao dien
+
+   Nguyen tac ap dung (theo skill ui-design):
+   - Token ngu nghia (--bg / --surface-N / --text): doi theme chi doi 1 khoi bien.
+   - Thang chu ti le 1.25, than bai toi thieu 16px, do dai dong 45-75 ky tu.
+   - Khoang cach boi so cua 4px, khong dung so le tu che.
+   - Dark mode: phan cap be mat bang do sang, khong bang do bong.
+   - Von Restorff: moi man hinh chi MOT nut mau dac; con lai vien hoac chu tron.
+   - Vung cham >= 44px, ton trong safe-area va prefers-reduced-motion.
+
+   Muc luc:
+     1. Token       5. Trang chu       9. Man hinh dien form
+     2. Reset       6. Trinh soan form 10. Chuyen canh
+     3. Nut         7. Trang ket qua   11. Reduced motion
+     4. Nhap lieu   8. Vo trang / toast
+   ========================================================================= */
+
+/* ------------------------------- 1. token ------------------------------- */
+
+:root {
+  color-scheme: dark;
+
+  /* be mat — sang dan theo do "noi" cua thanh phan */
+  --bg: #0e1116;
+  --surface-1: #161b22;
+  --surface-2: #1d242e;
+  --surface-3: #27303c;
+  --border: rgba(233, 237, 245, 0.11);
+  --border-strong: rgba(233, 237, 245, 0.2);
+
+  /* chu — dung trang nga, khong dung trang tinh khiet cho de mat */
+  --text: #e6e9ef; /* 15.1:1 tren --bg */
+  --text-muted: #9aa4b2; /* 7.2:1  */
+  --text-faint: #6b7382; /* 4.6:1  */
+
+  /* nhan — accent-ink la ban sang hon, danh rieng cho CHU tren nen toi */
+  --accent: #6d5efc;
+  --accent-hover: #7f72ff;
+  --accent-ink: #aca1ff; /* 7.1:1 tren --bg */
+  --accent-soft: rgba(109, 94, 252, 0.16);
+  --on-accent: #ffffff; /* 5.2:1 tren --accent */
+
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.15);
+  --danger: #ff7a7a;
+  --danger-soft: rgba(255, 122, 122, 0.14);
+  --warn: #fbbf24;
+
+  /* thang chu — ti le 1.25 (major third) */
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 25px;
+  --fs-2xl: 32px;
+  --fs-3xl: 40px;
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.7;
+
+  /* khoang cach — don vi goc 4px */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-full: 999px;
+
+  --tap: 44px; /* vung cham toi thieu */
+  --measure: 62ch; /* do dai dong doc thoai mai */
+  --shell: 720px; /* be ngang khung noi dung */
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto,
+    'Helvetica Neue', sans-serif;
+}
+
+/* Theme sang — chi ghi de token, khong lap lai mot dong bo cuc nao.
+   Uu tien: [data-theme] do nguoi dung chon > he dieu hanh > dark mac dinh. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface-1: #f6f7f9;
+    --surface-2: #eef0f5;
+    --surface-3: #e3e7ee;
+    --border: rgba(16, 20, 28, 0.12);
+    --border-strong: rgba(16, 20, 28, 0.24);
+    --text: #12151a;
+    --text-muted: #59616f;
+    --text-faint: #79818f;
+    --accent: #5b46f0;
+    --accent-hover: #4b37dd;
+    --accent-ink: #4a35d8;
+    --accent-soft: rgba(91, 70, 240, 0.1);
+    --success: #0f9d68;
+    --success-soft: rgba(15, 157, 104, 0.12);
+    --danger: #d92d2d;
+    --danger-soft: rgba(217, 45, 45, 0.1);
+    --shadow-1: 0 1px 2px rgba(16, 20, 28, 0.08);
+    --shadow-2: 0 10px 30px rgba(16, 20, 28, 0.12);
+  }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface-1: #f6f7f9;
+  --surface-2: #eef0f5;
+  --surface-3: #e3e7ee;
+  --border: rgba(16, 20, 28, 0.12);
+  --border-strong: rgba(16, 20, 28, 0.24);
+  --text: #12151a;
+  --text-muted: #59616f;
+  --text-faint: #79818f;
+  --accent: #5b46f0;
+  --accent-hover: #4b37dd;
+  --accent-ink: #4a35d8;
+  --accent-soft: rgba(91, 70, 240, 0.1);
+  --success: #0f9d68;
+  --success-soft: rgba(15, 157, 104, 0.12);
+  --danger: #d92d2d;
+  --danger-soft: rgba(217, 45, 45, 0.1);
+  --shadow-1: 0 1px 2px rgba(16, 20, 28, 0.08);
+  --shadow-2: 0 10px 30px rgba(16, 20, 28, 0.12);
+}
+
+/* ------------------------------- 2. reset ------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
+  font-weight: 650;
+}
+
+a {
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+.faint {
+  color: var(--text-faint);
+  font-size: var(--fs-sm);
+}
+.hidden {
+  display: none !important;
+}
+
+/* -------------------------------- 3. nut -------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  padding: 0 var(--s-5);
+  border: 1px solid transparent;
+  border-radius: var(--r-full);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.16s var(--ease),
+    border-color 0.16s var(--ease),
+    transform 0.1s var(--ease);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Von Restorff: chi hanh dong chinh cua man hinh dung bien the nay. */
+.btn--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.btn--primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn--ghost {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.btn--ghost:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.btn--quiet {
+  color: var(--text-muted);
+  padding: 0 var(--s-3);
+}
+.btn--quiet:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.btn--danger {
+  color: var(--danger);
+}
+.btn--danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+}
+
+.btn--sm {
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  font-size: var(--fs-sm);
+}
+
+.btn--icon {
+  width: var(--tap);
+  min-width: var(--tap);
+  padding: 0;
+  border-radius: var(--r-full);
+}
+
+/* Nut tron "tiep theo" o goc duoi phai man hinh dien form. */
+.btn--fab {
+  width: 56px;
+  min-width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: var(--r-full);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-2);
+  font-size: var(--fs-lg);
+}
+.btn--fab:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+/* ----------------------------- 4. nhap lieu ----------------------------- */
+
+.field {
+  display: block;
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  color: var(--text);
+  font: inherit;
+  transition:
+    border-color 0.16s var(--ease),
+    background-color 0.16s var(--ease);
+}
+
+.field::placeholder {
+  color: var(--text-faint);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+textarea.field {
+  resize: vertical;
+  min-height: 96px;
+  line-height: var(--lh-relaxed);
+}
+
+/* O nhap "trong suot" dung cho tieu de — go chu ma khong thay khung hop. */
+.field--bare {
+  border-color: transparent;
+  background: transparent;
+  padding-left: var(--s-2);
+  padding-right: var(--s-2);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.field--bare:hover {
+  background: var(--surface-1);
+}
+.field--bare:focus {
+  background: var(--surface-1);
+  border-color: var(--border-strong);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: 2px var(--s-2);
+  border-radius: var(--r-full);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.badge--draft {
+  background: var(--surface-3);
+  color: var(--text-muted);
+}
+.badge--live {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* ------------------------------ khung chung ----------------------------- */
+
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: 0 var(--s-4);
+  padding-left: max(var(--s-4), env(safe-area-inset-left));
+  padding-right: max(var(--s-4), env(safe-area-inset-right));
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 56px;
+  padding-top: env(safe-area-inset-top);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.topbar__title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-md);
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.page {
+  padding-block: var(--s-6) calc(var(--s-8) + env(safe-area-inset-bottom));
+}
+
+/* ----------------------------- 5. trang chu ----------------------------- */
+
+.hero {
+  padding-block: var(--s-7) var(--s-6);
+}
+
+.hero h1 {
+  font-size: clamp(var(--fs-2xl), 9vw, var(--fs-3xl));
+  margin-bottom: var(--s-3);
+}
+
+.hero p {
+  max-width: var(--measure);
+  color: var(--text-muted);
+  margin-bottom: var(--s-5);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+/* Law of Common Region: moi form la mot vung co vien rieng, de quet mat. */
+.card {
+  padding: var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+}
+
+.card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  margin-bottom: var(--s-2);
+}
+
+.card__title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-lg);
+  font-weight: 650;
+  line-height: var(--lh-tight);
+  overflow-wrap: anywhere;
+}
+
+.card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-4);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  margin-bottom: var(--s-4);
+}
+
+.card__meta strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+/* ------------------------- 6. trinh soan form --------------------------- */
+
+.builder__meta {
+  margin-bottom: var(--s-6);
+}
+
+.q-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.q-card {
+  padding: var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+}
+
+.q-card__top {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-3);
+}
+
+.q-card__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-full);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.q-card__spacer {
+  flex: 1;
+}
+
+.type-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-bottom: var(--s-3);
+}
+
+.type-chip {
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.16s var(--ease),
+    color 0.16s var(--ease);
+}
+
+.type-chip[aria-pressed='true'] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.opt-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
+}
+
+.opt-row__marker {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-strong);
+  background: transparent;
+}
+.opt-row__marker--radio {
+  border-radius: var(--r-full);
+}
+.opt-row__marker--check {
+  border-radius: 5px;
+}
+
+.save-state {
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+.save-state[data-state='saving'] {
+  color: var(--warn);
+}
+.save-state[data-state='error'] {
+  color: var(--danger);
+}
+
+.share-box {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+  padding: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.share-box code {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-sm);
+  color: var(--accent-ink);
+}
+
+/* --------------------------- 7. trang ket qua --------------------------- */
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--s-3);
+  margin-bottom: var(--s-6);
+}
+
+.kpi {
+  padding: var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+}
+
+.kpi__value {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi__label {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.stat {
+  padding: var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+  margin-bottom: var(--s-4);
+}
+
+.stat__title {
+  font-size: var(--fs-md);
+  font-weight: 650;
+  line-height: var(--lh-tight);
+  margin-bottom: var(--s-1);
+  overflow-wrap: anywhere;
+}
+
+.stat__sub {
+  color: var(--text-faint);
+  font-size: var(--fs-sm);
+  margin-bottom: var(--s-4);
+}
+
+/* Bieu do cot ngang bang CSS: nhan nam ngay tren cot, khong can chu giai. */
+.bar {
+  margin-bottom: var(--s-3);
+}
+
+.bar__label {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  font-size: var(--fs-sm);
+  margin-bottom: var(--s-1);
+}
+
+.bar__label span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bar__num {
+  flex: none;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar__track {
+  height: 10px;
+  border-radius: var(--r-full);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.bar__fill {
+  height: 100%;
+  border-radius: var(--r-full);
+  background: var(--accent);
+  transition: width 0.5s var(--ease);
+}
+.bar__fill--zero {
+  background: var(--surface-3);
+}
+
+.text-answers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.text-answer {
+  padding: var(--s-3);
+  border-left: 3px solid var(--accent-soft);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--surface-2);
+  max-width: var(--measure);
+  overflow-wrap: anywhere;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  -webkit-overflow-scrolling: touch;
+}
+
+table.raw {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--fs-sm);
+}
+
+table.raw th,
+table.raw td {
+  padding: var(--s-3);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+table.raw td {
+  white-space: normal;
+  min-width: 140px;
+  max-width: 260px;
+  overflow-wrap: anywhere;
+}
+
+table.raw thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-weight: 650;
+}
+
+table.raw tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* -------------------------- 8. vo trang / toast ------------------------- */
+
+.empty {
+  padding: var(--s-7) var(--s-4);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-lg);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.empty h2 {
+  color: var(--text);
+  margin-bottom: var(--s-2);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--s-5) + env(safe-area-inset-bottom));
+  z-index: 60;
+  transform: translate(-50%, 12px);
+  max-width: min(92vw, 420px);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  background: var(--surface-3);
+  color: var(--text);
+  box-shadow: var(--shadow-2);
+  font-size: var(--fs-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.toast.is-open {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast[data-tone='error'] {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ------------------------ 9. man hinh dien form ------------------------- */
+
+/* Body cua fill.html: khoa cuon o cap trang, moi man hinh tu cuon ben trong. */
+body.fill {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.fill-root {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.progress {
+  flex: none;
+  height: 4px;
+  background: var(--surface-2);
+}
+
+.progress__bar {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.35s var(--ease);
+}
+
+.progress__text {
+  position: absolute;
+  top: calc(var(--s-3) + env(safe-area-inset-top));
+  right: max(var(--s-4), env(safe-area-inset-right));
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Moi buoc la mot lop phu kin stage; chi lop .is-active hien ra. */
+.step {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--s-6) 0 var(--s-4);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.step.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.step__inner {
+  width: 100%;
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: 0 max(var(--s-5), env(safe-area-inset-left)) 0
+    max(var(--s-5), env(safe-area-inset-right));
+}
+
+.q-number {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--accent-ink);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  margin-bottom: var(--s-3);
+}
+
+/* Cau hoi la thanh phan lon nhat man hinh — dan mat vao truoc tien. */
+.q-title {
+  font-size: clamp(var(--fs-xl), 6.4vw, var(--fs-3xl));
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  max-width: 22ch;
+  margin-bottom: var(--s-2);
+  overflow-wrap: anywhere;
+}
+
+.q-hint {
+  color: var(--text-faint);
+  font-size: var(--fs-sm);
+  margin-bottom: var(--s-5);
+}
+
+.q-body {
+  margin-bottom: var(--s-5);
+}
+
+.q-body .field {
+  font-size: var(--fs-lg);
+  padding: var(--s-4);
+}
+
+/* Dap an: o lon, bam ca dong, co ky tu tat A/B/C nhu Typeform. */
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  max-width: 520px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--s-3) var(--s-4);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-md);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.14s var(--ease),
+    border-color 0.14s var(--ease),
+    transform 0.1s var(--ease);
+}
+
+.choice:hover {
+  background: var(--surface-2);
+  border-color: var(--accent);
+}
+
+.choice:active {
+  transform: scale(0.99);
+}
+
+.choice[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.choice__key {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.choice[aria-pressed='true'] .choice__key {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.choice__label {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.stars {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.star {
+  width: 52px;
+  height: 52px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  color: var(--text-faint);
+  font-size: var(--fs-xl);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.14s var(--ease),
+    color 0.14s var(--ease),
+    transform 0.1s var(--ease);
+}
+
+.star:hover {
+  border-color: var(--accent);
+}
+
+.star[aria-pressed='true'] {
+  border-color: var(--warn);
+  background: var(--surface-2);
+  color: var(--warn);
+}
+
+.star:active {
+  transform: scale(0.94);
+}
+
+.q-error {
+  min-height: 20px;
+  color: var(--danger);
+  font-size: var(--fs-sm);
+}
+
+/* Thanh dieu huong duoi: Back o trai (chu tron), Next o phai (tron, dac). */
+.navbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) max(var(--s-5), env(safe-area-inset-right)) 0
+    max(var(--s-5), env(safe-area-inset-left));
+  padding-bottom: calc(var(--s-4) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.navbar__spacer {
+  flex: 1;
+}
+
+.navbar__hint {
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+}
+
+.intro__brand {
+  color: var(--accent-ink);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-3);
+}
+
+.intro__desc {
+  max-width: var(--measure);
+  color: var(--text-muted);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-relaxed);
+  margin-bottom: var(--s-6);
+}
+
+.done__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--r-full);
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: var(--fs-2xl);
+  margin-bottom: var(--s-5);
+}
+
+/* --------------------------- 10. chuyen canh ---------------------------- */
+
+/* Slide nhe theo huong di chuyen. Chi chay tren buoc dang vao/ra. */
+@keyframes slide-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.step.is-active[data-dir='forward'] {
+  animation: slide-in-up 0.34s var(--ease);
+}
+
+.step.is-active[data-dir='back'] {
+  animation: slide-in-down 0.34s var(--ease);
+}
+
+/* --------------------------- 11. reduced motion ------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ----------------------------- man hinh rong ---------------------------- */
+
+@media (min-width: 720px) {
+  .page {
+    padding-block: var(--s-7) var(--s-8);
+  }
+  .step {
+    padding-block: var(--s-7);
+  }
+  .navbar {
+    padding-bottom: var(--s-5);
+  }
+}

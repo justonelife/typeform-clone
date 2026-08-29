@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e1116" />
+    <meta name="description" content="Tạo form kiểu một câu một màn hình, chia sẻ link và xem kết quả." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Formly — tạo form một câu một màn hình</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar__inner">
+        <button class="btn btn--icon btn--quiet" id="nav-back" hidden aria-label="Quay lại">←</button>
+        <span class="topbar__title" id="topbar-title">Formly</span>
+        <span class="save-state" id="save-state"></span>
+        <button class="btn btn--icon btn--quiet" id="theme-toggle" aria-label="Đổi giao diện sáng/tối">
+          ◐
+        </button>
+      </div>
+    </header>
+
+    <main id="app" class="shell page" aria-live="polite">
+      <p class="muted">Đang tải…</p>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
